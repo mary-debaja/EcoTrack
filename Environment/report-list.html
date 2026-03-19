@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report List - EcoTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkLogin(); loadReportList();">
+<div class="layout">
+    <aside class="sidebar">
+       <h2>EcoTrack🌱</h2>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html" class="active">Report Issue</a>
+            <a href="activity.html">Activities</a>
+            <a href="community.html">Community</a>
+        </div>
+        <div class="bottom-buttons">
+            <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+        <div class="user-info" id="userName"></div>
+    </aside>
+
+    <main class="main-content">
+        <h1>Report List</h1>
+        <div id="reportList"></div>
+    </main>
+</div>
+<script src="storage.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Report Issue - EcoTrack</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .image-preview {
+    margin-top: 10px;
+    max-width: 300px;
+    max-height: 200px;
+  }
+  #mapPreview {
+    width: 100%;
+    height: 200px;
+    margin-top: 10px;
+    background: #eee;
+    display: none;
+    border-radius: 8px;
+  }
+  #successMessage {
+    display: none;
+    color: green;
+    margin-bottom: 10px;
+  }
+  .edit-mode {
+    background: #e3f2fd;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    border-left: 4px solid #2196f3;
+  }
+</style>
+</head>
+
+<!-- ✅ NO onload - fixed! -->
+<body>
+
+<div class="layout">
+<aside class="sidebar">
+<h2>EcoTrack🌱</h2>
+<div>
+  <a href="dashboard.html">Dashboard</a>
+  <a href="report.html" class="active">Report Issue</a>
+  <a href="activity.html">Activities</a>
+  <a href="community.html">Community</a>
+  <a href="resources.html">Resources</a>
+</div>
+<div class="bottom-buttons">
+  <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+  <button class="btn btn-danger" onclick="logout()">Logout</button>
+</div>
+<div class="user-info" id="userName"></div>
+</aside>
+
+<main class="main-content">
+  <!-- ✅ EDIT INDICATOR -->
+  <div id="editIndicator" class="edit-mode" style="display:none;"></div>
+  
+  <h1 id="formTitle">Report Environmental Issue</h1>
+
+  <div id="successMessage"></div>
+
+  <form class="form-section" id="issueForm" onsubmit="submitReport(event)">
+    <div class="form-group">
+      <label>Type of Issue</label>
+      <select id="issueType" required>
+        <option value="">Select Issue</option>
+        <option>Air Pollution</option>
+        <option>Water Pollution</option>
+        <option>Plastic Waste</option>
+        <option>Illegal Dumping</option>
+        <option>Deforestation</option>
+        <option>Flooded Drainage</option>
+        <option>Burning Garbage</option>
+        <option>Oil Spill</option>
+        <option>Industrial Waste</option>
+        <option>Noise Pollution</option>
+        <option>River Contamination</option>
+        <option>Wildlife Harm</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>📷 Upload Image</label>
+      <input type="file" id="issueImage" accept="image/*" onchange="previewImage('issueImage', 'imagePreview')">
+      <img id="imagePreview" class="image-preview" src="#" alt="Preview" style="display:none;">
+    </div>
+
+    <div class="form-group">
+      <label>📍 Location</label>
+      <input type="text" id="issueLocation" placeholder="Enter location" required>
+      <div id="mapPreview"></div>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="issueDesc" required></textarea>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Submit Report</button>
+  </form>
+</main>
+</div>
+
+<!-- ✅ FOOTER - SAME AS OTHERS -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>EcoTrack</h4>
+            <p>Track your environmental impact and make a difference.</p>
+        </div>
+       <div class="footer-section">
+             
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📧 contact@ecotrack.com</p>
+            <p>🌐 www.ecotrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 EcoTrack. All rights reserved. | Made with ❤️ for the planet</p>
+    </div>
+</footer>
+<!-- ✅ PROPER SCRIPT LOADING -->
+<script src="storage.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("🚀 report.html LOADED");
+    prefillEditForm();  // ✅ FIRST
+    checkLogin();       // ✅ SECOND
+});
+</script>
+
+</body>
+</html>

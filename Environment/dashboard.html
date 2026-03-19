@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - EcoTrack</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* --- Resource Icons Styling --- */
+        .resource-icon {
+            width: 40px;
+            height: 30px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .resource-icon svg {
+            width: 40px;
+            height: 40px;
+            transition: transform 0.3s, fill 0.3s;
+        }
+        .resource-card:hover .resource-icon svg {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body onload="loadDashboard();">
+<div class="layout">
+    <aside class="sidebar">
+        <h2>EcoTrack🌱</h2>
+        <div>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="report.html">Report Issue</a>
+            <a href="activity.html">Activities</a>
+            <a href="community.html">Community</a>
+            <a href="resources.html">Resources</a>
+        </div>
+        <div class="bottom-buttons">
+            <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+        <div class="user-info" id="userName"></div>
+    </aside>
+<main class="main-content">
+        <h1>Dashboard</h1>
+        <div class="card-grid">
+            <div class="card">
+                <h3>Reports</h3>
+                <div class="value" id="reportCount"></div>
+                <button class="btn btn-primary" onclick="window.location='report-list.html'">See the list</button>
+            </div>
+            <div class="card">
+                <h3>Activities</h3>
+                <div class="value" id="activityCount"></div>
+                <button class="btn btn-primary" onclick="window.location='activity-list.html'">See the list</button>
+            </div>
+            <div class="card">
+                <h3>Posts</h3>
+                <div class="value" id="postCount"></div>
+                <button class="btn btn-primary" onclick="window.location='community-list.html'">See the list</button>
+            </div>
+        </div>
+
+        <!-- --- Educational Resources Section with SVG Icons --- -->
+        <div class="resources-section" style="margin-top:15px;">
+            <h2>Educational</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <!-- Blue book icon -->
+                        <svg fill="#3498db" viewBox="0 0 24 24">
+                            <path d="M19 2H9C7.895 2 7 2.895 7 4v16c0 1.105.895 2 2 2h10V2zm-2 14H11v-2h6v2zm0-4H11v-2h6v2zm0-4H11V6h6v2z"/>
+                        </svg>
+                    </div>
+                    <h4>Climate Change Basics</h4>
+                    <p>Learn the fundamental concepts of climate change, its causes, and effects on the environment.</p>
+                    <a href="https://climate.nasa.gov/education/" target="_blank" class="btn btn-primary">Learn More</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <!-- Green leaf icon -->
+                        <svg fill="#2ecc71" viewBox="0 0 24 24">
+                            <path d="M12 2C8 6 2 8 2 8s4 6 10 10c6-4 10-10 10-10s-6-2-10-6z"/>
+                        </svg>
+                    </div>
+                    <h4>Sustainable Practices</h4>
+                    <p>Discover practical ways to reduce your environmental impact and adopt sustainable habits in daily life.</p>
+                    <a href="https://www.epa.gov/sustainability" target="_blank" class="btn btn-primary">Learn More</a>
+                </div>
+                       </svg>
+                    </div>
+                </div>
+        </div>
+       
+<canvas id="ecoChart" style="margin-top:20px;"></canvas>
+        <div id="notification"></div>
+    </main>
+</div>
+
+<script src="storage.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+  <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>EcoTrack</h4>
+            <p>Track your environmental impact and make a difference.</p>
+        </div>
+       <div class="footer-section">
+             
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📧 contact@ecotrack.com</p>
+            <p>🌐 www.ecotrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 EcoTrack. All rights reserved. | Made with ❤️ for the planet</p>
+    </div>
+</footer>
+</body>
+</html>

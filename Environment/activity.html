@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Submit Activity - EcoTrack</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .image-preview {
+    margin-top: 10px;
+    max-width: 300px;
+    max-height: 200px;
+  }
+  .edit-mode {
+    background: #e8f5e8;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+  }
+</style>
+</head>
+
+<!-- ✅ FIXED: Removed broken onload -->
+<body>
+
+<div class="layout">
+<aside class="sidebar">
+   <h2>EcoTrack🌱</h2>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="report.html">Report Issue</a>
+        <a href="activity.html" class="active">Activities</a>
+        <a href="community.html">Community</a>
+    </div>
+    <div class="bottom-buttons">
+        <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+        <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+    <div class="user-info" id="userName"></div>
+</aside>
+
+<main class="main-content">
+  <!-- ✅ EDIT MODE INDICATOR -->
+  <div id="editIndicator" class="edit-mode" style="display:none;">
+    ✏️ <strong>EDIT MODE</strong> - Update your activity below
+    <button onclick="cancelEdit()" style="float:right; background:#6c757d;">Cancel</button>
+  </div>
+  
+  <h1 id="formTitle">Submit Activity</h1>
+  
+  <!-- ✅ FIXED FORM -->
+  <form class="form-section" id="activityForm" onsubmit="submitActivity(event)">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" id="activityTitle" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="activityDesc" required></textarea>
+    </div>
+
+    
+
+    <button class="btn btn-primary" type="submit">Submit Activity</button>
+  </form>
+</main>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>EcoTrack</h4>
+            <p>Track your environmental impact and make a difference.</p>
+        </div>
+        <div class="footer-section">
+             
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📧 contact@ecotrack.com</p>
+            <p>🌐 www.ecotrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 EcoTrack. All rights reserved. | Made with ❤️ for the planet</p>
+    </div>
+</footer>
+
+<!-- ✅ FIXED: Proper initialization -->
+<script src="storage.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("🚀 activity.html LOADED");
+    prefillEditForm();  // ✅ Runs first
+    checkLogin();       // ✅ Safe now
+});
+</script>
+
+</body>
+</html>

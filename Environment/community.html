@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Community - EcoTrack</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .edit-mode {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffc107;
+        }
+        .image-preview {
+            max-width: 300px;
+            max-height: 200px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<!-- ✅ FIXED: Removed broken onload -->
+<body>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>EcoTrack🌱</h2>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Issue</a>
+            <a href="activity.html">Activities</a>
+            <a href="community.html" class="active">Community</a>
+            <a href="resources.html">Resources</a>
+        </div>
+        <div class="bottom-buttons">
+            <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+        <div class="user-info" id="userName"></div>
+    </aside>
+
+    <main class="main-content">
+        <!-- ✅ EDIT MODE INDICATOR -->
+        <div id="editIndicator" class="edit-mode" style="display:none;"></div>
+        
+        <h1 id="formTitle">Community Posts</h1>
+        
+        <!-- ✅ FIXED FORM -->
+        <form class="community-form" id="communityForm" onsubmit="submitCommunity(event)">
+            <div class="form-group">
+                <label>Category</label>
+                <select id="communityCategory" required>
+                    <option value="General">General</option>
+                    <option value="Alert">Alert</option>
+                    <option value="Suggestion">Suggestion</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Post</label>
+                <textarea id="communityText" placeholder="Share your thoughts..." required></textarea>
+            
+            <button class="btn btn-primary" type="submit">Post</button>
+        </form>
+        
+         
+    </main>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>EcoTrack</h4>
+            <p>Track your environmental impact and make a difference.</p>
+        </div>
+        <div class="footer-section">
+             
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📧 contact@ecotrack.com</p>
+            <p>🌐 www.ecotrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 EcoTrack. All rights reserved. | Made with ❤️ for the planet</p>
+    </div>
+</footer>
+
+<!-- ✅ FIXED: Proper initialization -->
+<script src="storage.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("🚀 community.html LOADED");
+    prefillEditForm();  // ✅ Runs first
+    checkLogin();       // ✅ Safe now
+});
+</script>
+
+</body>
+</html>

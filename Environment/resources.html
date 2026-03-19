@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resources - EcoTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body onload="checkLogin()">
+<div class="layout">
+    <aside class="sidebar">
+       <h2>EcoTrack🌱</h2>
+        <div>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="report.html">Report Issue</a>
+            <a href="activity.html">Activities</a>
+            <a href="community.html">Community</a>
+            <a href="resources.html" class="active">Resources</a>
+        </div>
+        <div class="bottom-buttons">
+            <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+        <div class="user-info" id="userName"></div>
+    </aside>
+    <main class="main-content">
+        <h1>Educational Resources</h1>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <h4>Plant Trees</h4>
+                <p>Learn why tree planting helps the environment.</p>
+                <a href="https://www.arborday.org/" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <h4>Reduce Plastic</h4>
+                <p>Tips to reduce plastic usage in daily life.</p>
+                <a href="https://www.plasticpollutioncoalition.org/" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <h4>Clean Rivers</h4>
+                <p>How community action can clean local waterways.</p>
+                <a href="https://www.worldwildlife.org/" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <h4>Save Water</h4>
+                <p>Learn how to conserve water at home.</p>
+                <a href="https://www.epa.gov/watersense" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <h4>Composting</h4>
+                <p>How to compost your kitchen waste.</p>
+                <a href="https://www.nrdc.org/stories/composting-101" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="resource-card">
+                <h4>Renewable Energy</h4>
+                <p>Learn about solar and wind energy solutions.</p>
+                <a href="https://www.energy.gov/eere/renewable-energy" target="_blank" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="storage.js"></script>
+  <footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>EcoTrack</h4>
+            <p>Track your environmental impact and make a difference.</p>
+        </div>
+       <div class="footer-section">
+             
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <p>📧 contact@ecotrack.com</p>
+            <p>🌐 www.ecotrack.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 EcoTrack. All rights reserved. | Made with ❤️ for the planet</p>
+    </div>
+</footer> 
+    </div>
+</footer>
+</body>
+</html>

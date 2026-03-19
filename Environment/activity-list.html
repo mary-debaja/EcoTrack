@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activity List - EcoTrack</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* --- Facebook-style activity list --- */
+#activityList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* space between each activity */
+    margin-top: 20px;
+}
+
+.activity-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.activity-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.activity-card h4 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.1rem;
+}
+
+.activity-card p {
+    margin: 0;
+    color: #7f8c8d;
+    font-size: 0.95rem;
+}
+
+.activity-card .btn {
+    align-self: flex-start;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    background-color: #3498db; /* blue button like Facebook */
+    color: #fff;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.activity-card .btn:hover {
+    background-color: #2980b9;
+}
+
+/* --- Dark Mode --- */
+body.dark-mode .activity-card {
+    background: #2f3640;
+    color: #ecf0f1;
+}
+
+body.dark-mode .activity-card p {
+    color: #bdc3c7;
+}
+
+body.dark-mode .activity-card .btn {
+    background-color: #3498db;
+}
+
+body.dark-mode .activity-card .btn:hover {
+    background-color: #2980b9;
+}
+</style>
+</head>
+<body onload="checkLogin(); loadActivityList();">
+
+<div class="layout">
+
+<aside class="sidebar">
+<h2>EcoTrack🌱</h2>
+<div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="report.html">Report Issue</a>
+    <a href="activity.html">Activities</a>
+    <a href="community.html">Community</a>
+</div>
+<div class="bottom-buttons">
+    <button class="btn btn-outline" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+    <button class="btn btn-danger" onclick="logout()">Logout</button>
+</div>
+<div class="user-info" id="userName"></div>
+</aside>
+
+<main class="main-content">
+<h1>Activity List</h1>
+<div id="activityList">
+    <!-- Example activity cards -->
+    <div class="activity-card">
+        <h4>Tree Planting Event</h4>
+        <p>Join us this weekend to plant trees in the local park.</p>
+        <button class="btn">View Details</button>
+    </div>
+    <div class="activity-card">
+        <h4>Beach Cleanup</h4>
+        <p>Help clean up the beach and protect marine life.</p>
+        <button class="btn">View Details</button>
+    </div>
+    <div class="activity-card">
+        <h4>Recycling Workshop</h4>
+        <p>Learn how to recycle efficiently and reduce waste.</p>
+        <button class="btn">View Details</button>
+    </div>
+</div>
+</main>
+
+</div>
+<script src="storage.js"></script>
+<script>loadActivityList();</script>
+</body>
+</html>
